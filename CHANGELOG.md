@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.12 — 2026-12-08
+
+### Added
+
+- `recipes.excludedRecipeBlocks` accepts `modid:*` to exclude every block of a mod, and `!modid:*` to exclude every block not from that mod. `!minecraft:*` keeps automatic recipes vanilla-only for block ingredients.
+- `recipes.excludedRecipeBlocks` also accepts exact item IDs, such as `minecraft:nether_star`. When an excluded item empties a tier's core tag, the recipe falls back to the common core.
+
 ## 1.1.11 — 2026-09-29
 
 ### Added

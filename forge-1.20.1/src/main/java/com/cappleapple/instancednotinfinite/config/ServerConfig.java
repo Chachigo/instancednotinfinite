@@ -154,7 +154,8 @@ public final class ServerConfig {
         rarityInference = builder.define("rarityInference", true);
         excludedRecipeBlocks = builder.comment(
                 "Blocks that automatic recipes must never use as ingredients.",
-                "Entries may be exact block IDs or block tags prefixed with #.")
+                "Entries may be exact block or item IDs, or block tags prefixed with #.",
+                "Use modid:* for every block of a mod, or !minecraft:* for every non-vanilla block.")
             .defineList("excludedRecipeBlocks", List.of(), ServerConfig::isString);
         excludedAutomaticRecipeTargets = builder.comment(
                 "Dungeon structures and structure pools that must not receive automatic recipes.",

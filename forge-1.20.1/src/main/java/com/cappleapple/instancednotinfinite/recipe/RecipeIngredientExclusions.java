@@ -27,6 +27,14 @@ public record RecipeIngredientExclusions(Set<ResourceLocation> blockIds) {
         Set<ResourceLocation> excluded = new LinkedHashSet<>();
         for (String raw : configuredList(ServerConfig.INSTANCE.excludedRecipeBlocks)) {
             String value = raw == null ? "" : raw.trim();
+            if (value.endsWith(":*")) {
+                // "modid:*" = every block of that mod, "!modid:*" = every block NOT from that mod.
+                boolean invert = value.startsWith("!");
+                String namespace = value.substring(invert ? 1 : 0, value.length() - 2);
+                blocks.keySet().stream().filter(id -> id.getNamespace().equals(namespace) != invert)
+                    .forEach(excluded::add);
+                continue;
+            }
             boolean tagEntry = value.startsWith("#");
             String idText = tagEntry ? value.substring(1) : value;
             ResourceLocation id = ResourceLocation.tryParse(idText);
@@ -43,10 +51,10 @@ public record RecipeIngredientExclusions(Set<ResourceLocation> blockIds) {
                 }
                 holders.get().stream().map(Holder::unwrapKey).flatMap(java.util.Optional::stream)
                     .map(ResourceKey::location).forEach(excluded::add);
-            } else if (blocks.containsKey(id)) {
+            } else if (blocks.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
                 excluded.add(id);
             } else {
-                InstancedNotInfinite.LOGGER.warn("Automatic recipe block exclusion {} is not a registered block", id);
+                InstancedNotInfinite.LOGGER.warn("Automatic recipe exclusion {} is not a registered block or item", id);
             }
         }
         return new RecipeIngredientExclusions(excluded);
@@ -57,6 +65,7 @@ public record RecipeIngredientExclusions(Set<ResourceLocation> blockIds) {
     }
 
     public boolean excludesItem(ResourceLocation itemId) {
+        if (blockIds.contains(itemId)) return true;
         if (!BuiltInRegistries.ITEM.containsKey(itemId)) return false;
         var item = BuiltInRegistries.ITEM.get(itemId);
         if (!(item instanceof BlockItem blockItem)) return false;

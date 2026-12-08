@@ -51,6 +51,8 @@ Exact-dungeon catalysts can receive normal shaped crafting recipes automatically
 
 Recipe cost tiers and ingredient pools are datapack-driven, so packs can replace the defaults without patching the mod.
 
+`recipes.excludedRecipeBlocks` keeps unwanted ingredients out of generated recipes. Entries can be exact block or item IDs, block tags (`#minecraft:logs`), every block of one mod (`modid:*`), or every block not from one mod (`!modid:*`). For example, `["!minecraft:*", "minecraft:nether_star"]` keeps block ingredients vanilla-only and removes the nether star from the legendary core. Changing this list rebuilds the generated-recipe cache automatically.
+
 ## Structure handling
 
 For the common case, pack authors only need to list structures or structure tags in the server configuration. Instanced Not Infinite reads the registered structure information and chooses an appropriate biome/environment automatically.

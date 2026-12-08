@@ -8,7 +8,7 @@ Build and gameplay verification are tracked in [Port parity](docs/PORT_PARITY.md
 
 ## Installation
 
-Install `instancednotinfinite-1.20.1-forge-1.2-all.jar` in the server's and every connecting client's `mods` directory. This artifact includes the required MixinExtras runtime; the plain JAR is not the standalone distribution. No separate structure-library or dynamic-dimension mod is required. Structure mods are needed when the configured catalogue references their content.
+Install `instancednotinfinite-1.20.1-forge-1.2.1-all.jar` in the server's and every connecting client's `mods` directory. This artifact includes the required MixinExtras runtime; the plain JAR is not the standalone distribution. No separate structure-library or dynamic-dimension mod is required. Structure mods are needed when the configured catalogue references their content.
 
 JEI, EMI, and Jade are optional. The port contains adapters for their Forge 1.20.1 APIs; runtime checks are recorded separately in the parity document. Sable moving contraptions are unsupported in this port.
 
@@ -54,6 +54,8 @@ Configuration keys retain the original names. Advanced definitions and recipe ti
 
 Generated recipes are ordinary shaped recipes. An explicit datapack recipe producing a targeted catalyst takes precedence over automatic generation. Its result stores catalyst metadata in item NBT rather than 1.21 data components. Structure analysis caches are written below `config/instancednotinfinite/generated-recipes/`; `recipes.regenerateRecipeCache` requests a one-shot rebuild.
 
+`recipes.excludedRecipeBlocks` keeps unwanted ingredients out of generated recipes. Entries can be exact block or item IDs, block tags (`#minecraft:logs`), every block of one mod (`modid:*`), or every block not from one mod (`!modid:*`). For example, `["!minecraft:*", "minecraft:nether_star"]` keeps block ingredients vanilla-only and removes the nether star from the legendary core. Changing this list rebuilds the generated-recipe cache automatically.
+
 Portal rendering, animations, sound IDs and volumes, catalyst consumption, completion offerings, and lifecycle deadlines remain server-configurable. The default ambient sound is `minecraft:block.portal.ambient`, replacing the 1.21-only trial-spawner sound.
 
 ## Building and validation
@@ -65,7 +67,7 @@ Run these commands from this directory with Java 17 available:
 .\gradlew.bat runGameTestServer
 ```
 
-The installable artifact is `build/libs/instancednotinfinite-1.20.1-forge-1.2-all.jar`. `check` runs `verifyReleaseJarContents` to verify its Java 17 classes, Forge and mixin metadata, artwork, nested MixinExtras runtime, and exclusion of tests, fixture resources, documentation, and pregenerated configuration. Test fixtures are development-only. The live development client is available through `runClient`; optional JEI, EMI, and Jade runtimes can be added with `-PoptionalRuntime`.
+The installable artifact is `build/libs/instancednotinfinite-1.20.1-forge-1.2.1-all.jar`. `check` runs `verifyReleaseJarContents` to verify its Java 17 classes, Forge and mixin metadata, artwork, nested MixinExtras runtime, and exclusion of tests, fixture resources, documentation, and pregenerated configuration. Test fixtures are development-only. The live development client is available through `runClient`; optional JEI, EMI, and Jade runtimes can be added with `-PoptionalRuntime`.
 
 For background QA, run `runServer -PparityServer`, wait for full server startup, then run `runClient -PparityClient`. That client profile automatically prepares a hidden, unfocused window with muted audio, blocked mouse capture, and a 30 FPS limit. Write `connect` to `run-parity-client/parity-action.txt` to connect through Minecraft's normal connection screen. Add `-PjeiRuntime`, `-PemiRuntime`, or `-PjadeRuntime` to test integrations separately. These profiles use isolated saves and development-only fixtures.
 
